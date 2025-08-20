@@ -1,7 +1,6 @@
 package com.argumento.crud_firebaseapp
 
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -40,7 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.argumento.crud_firebaseapp.ui.theme.pink
+import com.argumento.crud_firebaseapp.ui.theme.BaseColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,7 +55,7 @@ fun DisplayAffirmationScreen(
             TopAppBar(
                 title = { Text(text = "Affirmations") },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = pink,
+                    containerColor = BaseColor,
                     titleContentColor = Color.White,
                 )
             )
@@ -89,7 +87,7 @@ fun DisplayAffirmationScreen(
                         viewModel.addAffirmation(affirmationText)
                         affirmationText = ""
                     }, colors = ButtonDefaults.buttonColors(
-                        containerColor = pink,
+                        containerColor = BaseColor,
                         contentColor = Color.White
                     )
                 ) {
@@ -122,7 +120,7 @@ fun DisplayAffirmationScreen(
                                     editText = text
                                 }
                             ) {
-                                Icon(Icons.Default.Edit, contentDescription = "Edit", tint = pink)
+                                Icon(Icons.Default.Edit, contentDescription = "Edit", tint = BaseColor)
                             }
                             IconButton(
                                 onClick = {
